@@ -1,5 +1,6 @@
 # app/main.py
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.schemas import DiabetesInput, DualPredictionResponse, SinglePrediction
 import joblib
 import numpy as np
@@ -18,6 +19,15 @@ app = FastAPI(
     title="Diabetes Predictor API",
     description="API for predicting diabetes using FastAPI",
     version="1.0"
+)
+
+# Enable CORS so the frontend can access this API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
